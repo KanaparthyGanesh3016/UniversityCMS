@@ -1,0 +1,156 @@
+﻿@model User
+<style>
+    :root {
+        --portal-navy: #0f172a;
+        --portal-emerald: #10b981;
+        --portal-slate: #f8fafc;
+        --accent-hover: #059669;
+    }
+
+    body {
+        background-color: var(--portal-slate);
+        height: 100vh;
+    }
+
+    .login-container {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-card {
+        background: #ffffff;
+        border: 1px solid rgba(0,0,0,0.05);
+        border-radius: 20px;
+        padding: 3rem 2.5rem;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .login-header h1 {
+        color: var(--portal-navy);
+        font-weight: 800;
+        font-size: 1.75rem;
+        letter-spacing: -0.5px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #475569;
+        font-size: 0.85rem;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 0.75rem 1rem;
+        border: 1px solid #e2e8f0;
+        transition: all 0.2s ease;
+    }
+
+        .form-control:focus {
+            border-color: var(--portal-emerald);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+    .btn-login-submit {
+        background: var(--portal-emerald);
+        border: none;
+        border-radius: 12px;
+        padding: 0.8rem;
+        font-weight: 700;
+        color: white;
+        transition: all 0.3s ease;
+        margin-top: 1rem;
+    }
+
+        .btn-login-submit:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+            color: white;
+        }
+
+    .register-link {
+        color: var(--portal-emerald);
+        font-weight: 600;
+        transition: color 0.2s;
+    }
+
+        .register-link:hover {
+            color: var(--portal-navy);
+        }
+
+    .input-group-text {
+        background: transparent;
+        border-right: none;
+        color: #94a3b8;
+    }
+
+    .has-icon .form-control {
+        border-left: none;
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-card">
+        
+        <div class="login-header text-center mb-4">
+            <div class="mb-3">
+                <i class="bi bi-shield-lock-fill" style="font-size: 3rem; color: var(--portal-emerald);"></i>
+            </div>
+            <h1>Secure Login</h1>
+            <p class="text-muted small">Enter your credentials to access the portal</p>
+        </div>
+
+        <form asp-action="Login" asp-controller="Home">
+            <div class="form-group mb-3">
+                <label class="form-label">Email Address</label>
+                <div class="input-group has-icon">
+                    <span class="input-group-text rounded-start-3"><i class="bi bi-envelope"></i></span>
+                    <input type="email"
+                           name="email"
+                           class="form-control rounded-end-3"
+                           placeholder="name@university.edu"
+                           value="@ViewBag.EnteredEmail"
+                           required />
+                </div>
+                <span asp-validation-for="Email" class="text-danger small mt-1"></span>
+            </div>
+            
+            <div class="form-group mb-4">
+                <div class="d-flex justify-content-between">
+                    <label class="form-label">Password</label>
+                    <a href="#" class="text-decoration-none small text-muted">Forgot?</a>
+                </div>
+                <div class="input-group has-icon">
+                    <span class="input-group-text rounded-start-3"><i class="bi bi-key"></i></span>
+                    <input type="password"
+                           name="password"
+                           class="form-control rounded-end-3"
+                           placeholder="••••••••"
+                           required />
+                </div>
+                <span asp-validation-for="Password" class="text-danger small mt-1"></span>
+            </div>
+
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger border-0 small py-2 rounded-3 mb-4"></div>
+            }
+            
+            <button class="btn btn-login-submit w-100" type="submit">
+                Sign In <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <p class="small text-secondary mb-0">
+                Don't have an account?
+                <a asp-controller="Home" asp-action="Register" class="text-decoration-none register-link">Create Account</a>
+            </p>
+        </div>
+    </div>
+</div>

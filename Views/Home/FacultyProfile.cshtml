@@ -1,0 +1,154 @@
+﻿@model WebApplication2.Dto.ProfileDtocs
+
+@{
+    ViewData["Title"] = "Faculty Profile";
+    Layout = "_Layout";
+}
+
+<style>
+    :root {
+        --primary-color: #4A90E2;
+        --secondary-color: #F5F7FA;
+        --text-main: #2D3436;
+        --text-muted: #636E72;
+    }
+
+    .profile-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        padding: 20px;
+        background-color: var(--secondary-color);
+    }
+
+    .profile-card {
+        background: white;
+        width: 100%;
+        max-width: 500px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .profile-header {
+        background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        color: white;
+        padding: 45px 20px;
+        text-align: center;
+    }
+
+        .profile-header h2 {
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+    .role-badge {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 4px 15px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        backdrop-filter: blur(5px);
+    }
+
+    .profile-body {
+        padding: 30px;
+    }
+
+    .info-item {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #edf2f7;
+        padding-bottom: 10px;
+    }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+    .info-label {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .info-value {
+        font-size: 1.05rem;
+        color: var(--text-main);
+        font-weight: 500;
+    }
+
+    .profile-actions {
+        padding: 0 30px 30px 30px;
+        display: flex;
+        gap: 12px;
+    }
+
+    .btn-custom {
+        flex: 1;
+        padding: 12px;
+        border-radius: 8px;
+        text-align: center;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+    }
+
+    .btn-primary-custom {
+        background-color: var(--primary-color);
+        color: white;
+    }
+
+        .btn-primary-custom:hover {
+            background-color: #357ABD;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+        }
+
+    .btn-outline-custom {
+        border: 1px solid #DCDDE1;
+        color: var(--text-muted);
+    }
+
+        .btn-outline-custom:hover {
+            background-color: #F8F9FA;
+            color: var(--text-main);
+        }
+</style>
+
+<div class="profile-wrapper">
+    <div class="profile-card">
+        <div class="profile-header">
+            <h2>@Model.Name</h2>
+            <div class="role-badge">@Model.Role</div>
+        </div>
+
+        <div class="profile-body">
+            <div class="info-item">
+                <span class="info-label">Email Address</span>
+                <span class="info-value">@Model.Email</span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Department</span>
+                <span class="info-value">@Model.Department</span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Contact Number</span>
+                <span class="info-value">@Model.ContactNumber</span>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <a href="@Url.Action("Index", "Home")" class="btn-custom btn-outline-custom">Dashboard</a>
+            <a href="#" class="btn-custom btn-primary-custom">Edit Profile</a>
+        </div>
+    </div>
+</div>

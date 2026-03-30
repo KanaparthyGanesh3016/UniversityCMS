@@ -1,0 +1,162 @@
+﻿@model Course
+
+<style>
+    :root {
+        --portal-navy: #0f172a;
+        --portal-emerald: #10b981;
+        --portal-slate: #f8fafc;
+        --accent-hover: #059669;
+    }
+
+    body {
+        background-color: var(--portal-slate);
+        min-height: 100vh;
+    }
+
+    .form-container {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .form-card {
+        background: #ffffff;
+        border: 1px solid rgba(0,0,0,0.05);
+        border-radius: 24px;
+        padding: 3rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+        width: 100%;
+        max-width: 600px;
+    }
+
+    .form-header h2 {
+        color: var(--portal-navy);
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #475569;
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 0.75rem 1rem;
+        border: 1px solid #e2e8f0;
+        transition: all 0.2s ease;
+    }
+
+        .form-control:focus {
+            border-color: var(--portal-emerald);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+    .input-group-text {
+        background: transparent;
+        border-right: none;
+        color: #94a3b8;
+    }
+
+    .has-icon .form-control {
+        border-left: none;
+    }
+
+    .btn-submit {
+        background: var(--portal-emerald);
+        border: none;
+        border-radius: 12px;
+        padding: 0.9rem;
+        font-weight: 700;
+        color: white;
+        transition: all 0.3s ease;
+        margin-top: 1.5rem;
+    }
+
+        .btn-submit:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4);
+            color: white;
+        }
+
+    .validation-summary-errors {
+        background-color: #fff1f2;
+        color: #e11d48;
+        padding: 1rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+        font-size: 0.85rem;
+        border: 1px solid #ffe4e6;
+        list-style: none;
+    }
+</style>
+
+<div class="form-container">
+    <div class="form-card">
+        
+        <div class="form-header text-center mb-4">
+            <div class="mb-3 d-inline-block p-3 rounded-circle bg-primary bg-opacity-10">
+                <i class="bi bi-journal-plus" style="font-size: 2.5rem; color: var(--portal-navy);"></i>
+            </div>
+            <h2>Create New Course</h2>
+            <p class="text-muted small">Enter the curriculum details to add a course to the catalog.</p>
+        </div>
+
+        <div asp-validation-summary="None"></div>
+
+        <form method="post">
+            <div class="form-group mb-3">
+                <label class="form-label">Course Name</label>
+                <div class="input-group has-icon">
+                    <span class="input-group-text rounded-start-3"><i class="bi bi-book"></i></span>
+                    <input asp-for="CourseName" class="form-control rounded-end-3" placeholder="e.g. Advanced Data Structures" />
+                </div>
+                <span asp-validation-for="CourseName" class="text-danger small mt-1"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label class="form-label">Department</label>
+                        <div class="input-group has-icon">
+                            <span class="input-group-text rounded-start-3"><i class="bi bi-building"></i></span>
+                            <input asp-for="Department" class="form-control rounded-end-3" placeholder="Computer Science" />
+                        </div>
+                        <span asp-validation-for="Department" class="text-danger small mt-1"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label class="form-label">Semester Offered</label>
+                        <div class="input-group has-icon">
+                            <span class="input-group-text rounded-start-3"><i class="bi bi-calendar-event"></i></span>
+                            <input asp-for="SemesterOffered" class="form-control rounded-end-3" placeholder="Fall 2026" />
+                        </div>
+                        <span asp-validation-for="SemesterOffered" class="text-danger small mt-1"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group mb-4">
+                <label class="form-label">Credit Units</label>
+                <div class="input-group has-icon">
+                    <span class="input-group-text rounded-start-3"><i class="bi bi-hash"></i></span>
+                    <input asp-for="Credits" type="number" class="form-control rounded-end-3" placeholder="3" />
+                </div>
+                <span asp-validation-for="Credits" class="text-danger small mt-1"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <a asp-action="Index" class="btn btn-outline-secondary w-50 border-0 fw-bold">Cancel</a>
+                <button class="btn btn-submit w-50 mt-0" type="submit">
+                    <i class="bi bi-plus-circle me-2"></i>Create Course
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

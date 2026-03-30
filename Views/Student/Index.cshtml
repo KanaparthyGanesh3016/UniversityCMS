@@ -1,0 +1,214 @@
+﻿@model IEnumerable<Student>
+
+<style>
+    :root {
+        --portal-navy: #0f172a;
+        --portal-emerald: #10b981;
+        --portal-slate: #f8fafc;
+        --accent-hover: #059669;
+    }
+
+    body {
+        background-color: var(--portal-slate);
+    }
+
+    /* Page Header Styling */
+    .page-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .btn-add-student {
+        background: var(--portal-navy);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 10px 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15);
+        text-decoration: none;
+    }
+
+        .btn-add-student:hover {
+            background: #1e293b;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    /* Filter Button Styling */
+    .btn-filter {
+        background: white;
+        color: #64748b;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 8px 16px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        text-decoration: none;
+    }
+
+        .btn-filter:hover {
+            background: #f1f5f9;
+            color: var(--portal-navy);
+        }
+
+        .btn-filter.active {
+            background: var(--portal-navy);
+            color: white !important;
+            border-color: var(--portal-navy);
+        }
+
+    /* Modern Table Styling */
+    .table-container {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .custom-table {
+        margin-bottom: 0;
+    }
+
+        .custom-table thead th {
+            background-color: var(--portal-slate);
+            color: #64748b;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            padding: 1.25rem 1rem;
+            border: none;
+        }
+
+        .custom-table tbody td {
+            padding: 1.25rem 1rem;
+            vertical-align: middle;
+            color: #334155;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .custom-table tbody tr:hover {
+            background-color: rgba(16, 185, 129, 0.02);
+        }
+
+    /* Badge & Button Styling */
+    .student-id-badge {
+        background: var(--portal-slate);
+        color: var(--portal-navy);
+        font-family: 'Monaco', monospace;
+        font-size: 0.8rem;
+        padding: 4px 8px;
+        border-radius: 6px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .year-badge {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--portal-emerald);
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+    }
+
+    .btn-view-profile {
+        background: white;
+        color: var(--portal-navy);
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 6px 16px;
+        transition: all 0.2s;
+        text-decoration: none;
+    }
+
+        .btn-view-profile:hover {
+            background: var(--portal-emerald);
+            color: white;
+            border-color: var(--portal-emerald);
+        }
+</style>
+
+<div class="container mt-5">
+    <div class="page-header">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div>
+                <h2 class="display-6 fw-bold text-dark mb-1">Student Directory</h2>
+                <p class="text-muted mb-0">Manage student records, departments, and enrollment cycles.</p>
+            </div>
+            
+            <a class="btn btn-add-student d-flex align-items-center" href="/Student/Create">
+                <i class="bi bi-person-plus-fill me-2"></i> Add New Student
+            </a>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 align-items-center pb-2">
+            <span class="text-muted small fw-bold text-uppercase me-2">Filter By:</span>
+            
+            <a asp-action="Index" class="btn btn-filter">All</a>
+            
+            <a asp-action="IndexFilter" asp-route-filter="Approved" class="btn btn-filter">
+                <i class="bi bi-check-circle me-1"></i> Approved
+            </a>
+            
+            <a asp-action="IndexFilter" asp-route-filter="Pending" class="btn btn-filter">
+                <i class="bi bi-clock me-1"></i> Pending
+            </a>
+            
+            <a asp-action="IndexFilter" asp-route-filter="Declined" class="btn btn-filter">
+                <i class="bi bi-x-circle me-1"></i> Declined
+            </a>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <div class="table-responsive">
+            <table class="table custom-table">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Full Name</th>
+                        <th>Department</th>
+                        <th>Enrollment Year</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var student in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="student-id-badge">#@student.StudentId</span>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">@student.Name</div>
+                            </td>
+                            <td>
+                                <div class="text-muted"><i class="bi bi-building me-1"></i> @student.Department</div>
+                            </td>
+                            <td>
+                                <span class="year-badge">@student.EnrollmentYear</span>
+                            </td>
+                            <td class="text-end">
+                                <a class="btn btn-view-profile btn-sm shadow-sm" href="/Student/Details/@student.StudentId">
+                                    <i class="bi bi-eye-fill me-1"></i> View Profile
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-people text-muted opacity-25" style="font-size: 4rem;"></i>
+                <p class="text-muted mt-3">No student records found in the database.</p>
+            </div>
+        }
+    </div>
+</div>

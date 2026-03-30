@@ -1,0 +1,212 @@
+﻿@using Microsoft.AspNetCore.Http
+@{
+    ViewData["Title"] = "Academic Portal";
+    
+    // Extract session variables once for cleaner logic
+    var userRole = Context.Session.GetString("Role");
+    var userEmail = Context.Session.GetString("UserEmail");
+    var status = Context.Session.GetString("Status");
+}
+
+<style>
+    :root {
+        --portal-navy: #0f172a;
+        --portal-emerald: #10b981;
+        --portal-slate: #f8fafc;
+        --accent-hover: #059669;
+    }
+
+    body {
+        background-color: var(--portal-slate);
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Hero Section Styling */
+    .hero-section {
+        background: linear-gradient(135deg, var(--portal-navy) 0%, #1e293b 100%);
+        color: white;
+        border-radius: 20px;
+        padding: 5rem 2rem;
+        margin-bottom: 3.5rem;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .status-pill {
+        display: inline-block;
+        background: rgba(16, 185, 129, 0.2);
+        color: var(--portal-emerald);
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    /* Card Styling */
+    .module-card {
+        border: 1px solid rgba(0,0,0,0.05);
+        border-radius: 18px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        background: #ffffff;
+    }
+
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+        }
+
+    .icon-box {
+        width: 56px;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Custom Buttons */
+    .btn-emerald {
+        background-color: var(--portal-emerald);
+        color: white;
+        border: none;
+        transition: background 0.2s;
+    }
+
+        .btn-emerald:hover {
+            background-color: var(--accent-hover);
+            color: white;
+        }
+
+    .section-divider {
+        height: 1px;
+        background: linear-gradient(to right, rgba(0,0,0,0.1), transparent);
+        flex-grow: 1;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="hero-section shadow-lg">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                @if (!string.IsNullOrWhiteSpace(status))
+                {
+                    <div class="status-pill animate__animated animate__fadeIn">
+                        <i class="bi bi-patch-check-fill me-2"></i>Status: <span class="text-uppercase">@status</span>
+                    </div>
+                }
+                
+                <h1 class="display-4 fw-bold mb-3">Academic Portal</h1>
+                <p class="lead opacity-75 mb-4" style="max-width: 600px;">
+                    Your intelligent gateway to course registration, academic performance tracking, and streamlined student records.
+                </p>
+                
+                <div class="d-flex flex-wrap gap-3">
+                    @if (userEmail == null)
+                    {
+                        <a asp-controller="Home" asp-action="Register" class="btn btn-emerald btn-lg px-5 fw-bold shadow-sm">Get Started</a>
+                    }
+                    <a asp-controller="Course" asp-action="Index" class="btn btn-outline-light btn-lg px-4">
+                        <i class="bi bi-search me-2"></i>Browse Catalog
+                    </a>
+                </div>
+            </div>
+            
+            <div class="col-md-4 d-none d-md-block text-center">
+                <div class="position-relative">
+                    <i class="bi bi-mortarboard" style="font-size: 10rem; color: var(--portal-emerald); opacity: 0.15;"></i>
+                    <i class="bi bi-stars position-absolute top-0 start-50 text-warning" style="font-size: 2rem; opacity: 0.6;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex align-items-center mb-4">
+        <h3 class="fw-bold mb-0 text-dark me-4">System Modules</h3>
+        <div class="section-divider"></div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 module-card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="icon-box bg-primary bg-opacity-10 text-primary">
+                        <i class="bi bi-person-vcard fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold">My Profile</h5>
+                    <p class="text-muted small">Update your personal information, view contact details, and check graduation status.</p>
+                    <a asp-controller="Home" asp-action="Profile" class="stretched-link text-decoration-none fw-bold text-primary">Manage Profile &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 module-card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="icon-box bg-success bg-opacity-10 text-success">
+                        <i class="bi bi-journal-bookmark-fill fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold">Course Catalog</h5>
+                    <p class="text-muted small">Explore degree requirements, elective options, and semester-specific offerings.</p>
+                    <a asp-controller="Course" asp-action="Index" class="stretched-link text-decoration-none fw-bold text-success">Explore Courses &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 module-card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="icon-box bg-info bg-opacity-10 text-info">
+                        <i class="bi bi-plus-circle-dotted fs-3"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark">Enrollment</h5>
+                    <p class="text-muted small">Register for classes, adjust your current schedule, or join course waiting lists.</p>
+                    <a asp-controller="Enrollment" asp-action="Create" class="stretched-link text-decoration-none fw-bold text-info">Enroll Now &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        @if (userRole == "FACULTY" || userRole == "REGISTER")
+        {
+            <div class="col-12 mt-5">
+                <div class="d-flex align-items-center mb-2">
+                    <h4 class="fw-bold text-secondary mb-0"><i class="bi bi-shield-lock me-2"></i>Administration</h4>
+                </div>
+                <p class="text-muted small">Authorized personnel only: Access to restricted grading and record tools.</p>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100 module-card shadow-sm border-start border-warning border-4">
+                    <div class="card-body p-4 d-flex align-items-center">
+                        <div class="icon-box bg-warning bg-opacity-10 text-warning mb-0 me-4">
+                            <i class="bi bi-graph-up-arrow fs-3"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-1">Grading & Assessment</h5>
+                            <p class="text-muted small mb-2">Assign final grades, manage assessments, and view student GPA trends.</p>
+                            <a asp-controller="Grade" asp-action="Index" class="btn btn-warning btn-sm fw-bold px-3">Enter Portal</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100 module-card shadow-sm border-start border-danger border-4">
+                    <div class="card-body p-4 d-flex align-items-center">
+                        <div class="icon-box bg-danger bg-opacity-10 text-danger mb-0 me-4">
+                            <i class="bi bi-file-earmark-pdf fs-3"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-1">Official Records</h5>
+                            <p class="text-muted small mb-2">Generate official transcripts, export CSV data, and audit degree completions.</p>
+                            <a asp-controller="Transcript" asp-action="Generate" class="btn btn-danger btn-sm fw-bold px-3">View Records</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

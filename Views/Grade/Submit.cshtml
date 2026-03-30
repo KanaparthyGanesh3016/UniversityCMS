@@ -1,0 +1,23 @@
+﻿@model Grade
+
+<h2>Submit Grade</h2>
+
+<form method="post">
+
+	<label>Student ID</label>
+	<input asp-for="StudentID" class="form-control" />
+
+	<label>Course ID</label>
+	<input asp-for="CourseId" class="form-control" />
+
+	<label>Grade</label>
+	<input asp-for="GradeValue" class="form-control" />
+
+	<label>Remarks</label>
+	<input asp-for="Remarks" class="form-control" />
+
+	<button class="btn btn-success mt-2">
+		Submit
+	</button>
+
+</form>

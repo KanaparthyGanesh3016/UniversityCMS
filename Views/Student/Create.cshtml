@@ -1,0 +1,152 @@
+﻿@model Student
+
+<style>
+    :root {
+        --portal-navy: #0f172a;
+        --portal-emerald: #10b981;
+        --portal-slate: #f8fafc;
+        --accent-hover: #059669;
+    }
+
+    body {
+        background-color: var(--portal-slate);
+        min-height: 100vh;
+    }
+
+    .form-container {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .form-card {
+        background: #ffffff;
+        border: 1px solid rgba(0,0,0,0.05);
+        border-radius: 24px;
+        padding: 3rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+        width: 100%;
+        max-width: 550px;
+    }
+
+    .form-header h2 {
+        color: var(--portal-navy);
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #475569;
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 0.75rem 1rem;
+        border: 1px solid #e2e8f0;
+        transition: all 0.2s ease;
+    }
+
+        .form-control:focus {
+            border-color: var(--portal-emerald);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+    .input-group-text {
+        background: transparent;
+        border-right: none;
+        color: #94a3b8;
+    }
+
+    .has-icon .form-control {
+        border-left: none;
+    }
+
+    .btn-register-student {
+        background: var(--portal-emerald);
+        border: none;
+        border-radius: 12px;
+        padding: 0.9rem;
+        font-weight: 700;
+        color: white;
+        transition: all 0.3s ease;
+        margin-top: 1rem;
+    }
+
+        .btn-register-student:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4);
+            color: white;
+        }
+</style>
+
+<div class="form-container">
+    <div class="form-card">
+        
+        <div class="form-header text-center mb-4">
+            <div class="mb-3 d-inline-block p-3 rounded-circle bg-success bg-opacity-10">
+                <i class="bi bi-person-badge" style="font-size: 2.5rem; color: var(--portal-emerald);"></i>
+            </div>
+            <h2>Register Student</h2>
+            <p class="text-muted small">Onboard a new student to the academic database.</p>
+        </div>
+
+        <form method="post">
+            <div class="form-group mb-3">
+                <label class="form-label">Student Full Name</label>
+                <div class="input-group has-icon">
+                    <span class="input-group-text rounded-start-3"><i class="bi bi-person"></i></span>
+                    <input asp-for="Name" type="text" class="form-control rounded-end-3" placeholder="Enter name" />
+                </div>
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label">Department</label>
+                <div class="input-group has-icon">
+                    <span class="input-group-text rounded-start-3"><i class="bi bi-building"></i></span>
+                    <input asp-for="Department" type="text" class="form-control rounded-end-3" placeholder="e.g. Engineering" />
+                </div>
+                <span asp-validation-for="Department" class="text-danger small"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-7">
+                    <div class="form-group mb-3">
+                        <label class="form-label">Contact Number</label>
+                        <div class="input-group has-icon">
+                            <span class="input-group-text rounded-start-3"><i class="bi bi-telephone"></i></span>
+                            <input asp-for="ContactNumber" type="tel" class="form-control rounded-end-3" placeholder="+123..." />
+                        </div>
+                    </div>
+                    <span asp-validation-for="ContactNumber" class="text-danger small"></span>
+                </div>
+                <div class="col-md-5">
+                    <div class="form-group mb-3">
+                        <label class="form-label">Enrollment Year</label>
+                        <div class="input-group has-icon">
+                            <span class="input-group-text rounded-start-3"><i class="bi bi-calendar-check"></i></span>
+                            <input asp-for="EnrollmentYear" type="number" class="form-control rounded-end-3" value="2026" />
+                        </div>
+                    </div>
+                    <span asp-validation-for="EnrollmentYear" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <button class="btn btn-register-student w-100" type="submit">
+                <i class="bi bi-check2-circle me-2"></i>Complete Registration
+            </button>
+            
+            <div class="text-center mt-3">
+                <a asp-action="Index" class="text-muted small text-decoration-none">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Student List
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

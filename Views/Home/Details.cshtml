@@ -1,0 +1,144 @@
+﻿@model Student
+
+<style>
+    :root {
+        --portal-navy: #0f172a;
+        --portal-emerald: #10b981;
+        --portal-slate: #f8fafc;
+    }
+
+    /* Container for the form card */
+    .form-container {
+        max-width: 600px;
+        margin: 3rem auto;
+    }
+
+    /* Card Styling */
+    .form-card {
+        background: #ffffff;
+        border: 1px solid rgba(0,0,0,0.05);
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-header {
+        margin-bottom: 2rem;
+        border-bottom: 2px solid var(--portal-slate);
+        padding-bottom: 1rem;
+    }
+
+        .form-header h2 {
+            color: var(--portal-navy);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+    /* Input Styling */
+    .form-label {
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+        border: 1px solid #e2e8f0;
+        transition: all 0.2s ease;
+    }
+
+        .form-control:focus {
+            border-color: var(--portal-emerald);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+    /* Submit Button */
+    .btn-submit {
+        background: var(--portal-emerald);
+        border: none;
+        border-radius: 10px;
+        padding: 0.8rem;
+        font-weight: 700;
+        color: white;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+        .btn-submit:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            color: white;
+        }
+
+    /* Validation Errors */
+    .validation-summary-errors {
+        background-color: #fef2f2;
+        color: #b91c1c;
+        padding: 1rem;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+        border: 1px solid #fee2e2;
+    }
+</style>
+
+<div class="container">
+    <div class="form-container">
+        <div class="form-card">
+            
+            <div class="form-header text-center text-md-start">
+                <h2><i class="bi bi-person-plus text-success"></i> Student Information</h2>
+                <p class="text-muted small">Fill in the details below to update the academic record.</p>
+            </div>
+
+            <div asp-validation-summary="All"></div>
+
+            <form asp-action="Details" asp-controller="Home" method="post">
+                <div class="form-group mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input asp-for="Name" class="form-control" placeholder="e.g. John Doe" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label class="form-label" asp-for="Department">Department</label>
+                            <input asp-for="Department" class="form-control" placeholder="Computer Science" />
+                            <span asp-validation-for="Department" class="text-danger small"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label class="form-label">Enrollment Year</label>
+                            <input asp-for="EnrollmentYear" class="form-control" placeholder="2026" />
+                            <span asp-validation-for="EnrollmentYear" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="form-label">Contact Number</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0 rounded-start-3"><i class="bi bi-telephone text-muted"></i></span>
+                        <input asp-for="ContactNumber" class="form-control border-start-0 rounded-end-3" placeholder="+1 (555) 000-0000" />
+                    </div>
+                    <span asp-validation-for="ContactNumber" class="text-danger small"></span>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button class="btn btn-submit w-100 mt-2" type="submit">
+                        <i class="bi bi-check-circle me-2"></i>Save Student Record
+                    </button>
+                    <a  asp-controller="Home" asp-action="Index" class="btn btn-link text-decoration-none text-muted btn-sm">Cancel and Return</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
